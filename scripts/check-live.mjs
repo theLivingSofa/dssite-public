@@ -66,9 +66,20 @@ const get = async (url) => {
 };
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 
+// A redirect in Cloudflare's own settings sends these away. Without it, old versions of the
+// site can be read at their old addresses. ("old" is not a real deployment: the rule covers any.)
+const OLD_ADDRESSES = ["https://dssite-public.pages.dev/", "https://dssite-public.pages.dev./", "https://old.dssite-public.pages.dev/"];
+
 async function check() {
   const problems = [];
   const page = new URL(base);
+  for (const address of OLD_ADDRESSES) {
+    const response = await fetch(address, { redirect: "manual" });
+    const target = response.headers.get("location");
+    if (response.status < 300 || response.status > 399 || !target || new URL(target, address).origin !== page.origin) {
+      problems.push(`${address} does not redirect to ${page.origin}; check Bulk redirects in Cloudflare`);
+    }
+  }
   const html = await (await get(page.href)).text();
   let text = squash(visibleText(html));
 
