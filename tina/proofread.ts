@@ -1,5 +1,5 @@
 import { fieldError } from "../lib/content-rules.mjs";
-import { applyManualEdits, applySuggestions, applyFixes, cleanSuggestions, collectChanges, locate } from "../lib/proofread-rules.mjs";
+import { applyManualEdits, applySuggestions, batches, applyFixes, cleanSuggestions, collectChanges, locate } from "../lib/proofread-rules.mjs";
 
 type Suggestion = { id: number; original: string; replacement: string; reason: string };
 
@@ -143,14 +143,18 @@ export async function proofreadBeforeSave({ values, form, cms }: SaveContext) {
     const before = finalForm.getState().initialValues;
     const items = collectChanges(before, values);
     if (!items.length) return undefined;
-    const response = await cms.api.tina.authProvider.fetchWithToken("/api/proofread", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-proofread": "1" },
-      body: JSON.stringify({ items: items.map(({ id, key, text }) => ({ id, key, text })) }),
-      signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
-    });
-    if (!response.ok) return undefined;
-    const suggestions = cleanSuggestions(await response.json(), items) as Suggestion[];
+    const check = async (batch: Item[]) => {
+      const response = await cms.api.tina.authProvider.fetchWithToken("/api/proofread", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-proofread": "1" },
+        body: JSON.stringify({ items: batch.map(({ id, key, text }) => ({ id, key, text })) }),
+        signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
+      });
+      return response.ok ? (cleanSuggestions(await response.json(), batch) as Suggestion[]) : [];
+    };
+    // One failed request does not lose the suggestions from the others.
+    const answers = await Promise.allSettled(batches(items as Item[]).map(check));
+    const suggestions = answers.flatMap((answer) => (answer.status === "fulfilled" ? answer.value : []));
     if (!suggestions.length) return undefined;
     const { chosen, edits } = await askEditor(items as Item[], suggestions);
     if (!edits && !chosen.length) return undefined;
