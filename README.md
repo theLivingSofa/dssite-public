@@ -96,6 +96,7 @@ The site runs at http://localhost:3000 and the editor at http://localhost:3000/a
 | `tina/` | The editor's schema and config |
 | `components/Site.tsx` | The page markup, shared by the public page and the editor preview |
 | `app/page.tsx` | Public page. `scripts/finish-export.mjs` strips React from it after the build |
+| `scripts/seo.mjs` | Writes the sitemap, `robots.txt` and `llms.txt` from the finished page |
 | `app/edit/` | The preview shown inside `/admin` (not indexed by search engines) |
 | `public/css/main.css` | All styles, including the scroll-driven animations |
 | `public/js/main.js` | Word-by-word text effect, nav and fallback reveal |

@@ -1,9 +1,10 @@
 export default function NotFound() {
   return (
-    <main id="main" className="sec wrap">
+    <main className="sec wrap">
+      <title>Page not found</title>
       <div className="body">
         <h1 className="h2">Page not found</h1>
-        <p><a href="/">Back to the profile</a></p>
+        <p><a href="/">Go to the home page</a></p>
       </div>
     </main>
   );

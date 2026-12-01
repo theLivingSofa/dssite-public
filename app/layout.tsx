@@ -8,44 +8,12 @@ const ICON =
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const { settings: s, hero } = loadSite();
-  const person = s.person;
   const portrait = responsive(hero.portrait, 480);
-  const shareImage = new URL(s.shareImage ?? "/assets/img/og.jpg", s.siteUrl ?? undefined).href;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: person?.name,
-    honorificPrefix: person?.honorificPrefix,
-    jobTitle: person?.jobTitle,
-    description: person?.description,
-    worksFor: { "@type": "CollegeOrUniversity", name: person?.worksForName, url: person?.worksForUrl },
-    alumniOf: { "@type": "CollegeOrUniversity", name: person?.alumniOf },
-    knowsAbout: person?.knowsAbout,
-    sameAs: person?.sameAs,
-  };
 
   return (
     <html lang="en" suppressHydrationWarning {...fontAttributes(s.typography)}>
       <head>
-        <title>{s.title}</title>
-        <meta name="description" content={s.description ?? undefined} />
         <meta name="theme-color" content="#F3EEE4" />
-        <link rel="canonical" href={s.siteUrl ?? undefined} />
-
-        <meta property="og:type" content="profile" />
-        <meta property="og:site_name" content={s.siteName ?? undefined} />
-        <meta property="og:title" content={s.shareTitle ?? undefined} />
-        <meta property="og:description" content={s.shareDescription ?? undefined} />
-        <meta property="og:url" content={s.siteUrl ?? undefined} />
-        <meta property="og:image" content={shareImage} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={s.shareImageAlt ?? undefined} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={s.shareTitle ?? undefined} />
-        <meta name="twitter:description" content={s.shareDescription ?? undefined} />
-        <meta name="twitter:image" content={shareImage} />
-
         <link rel="icon" href={ICON} />
         <link rel="preload" href="/assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossOrigin="" />
         <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossOrigin="" />
@@ -62,7 +30,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="/css/main.css" />
         {(s.customFonts?.length ?? 0) > 0 && <link rel="stylesheet" href="/css/custom-fonts.css" />}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </head>
       <body>{children}</body>
     </html>

@@ -36,7 +36,7 @@ Drafts stay in the editor's browser and are not sent anywhere until Publish. The
 
 - **TinaCloud:** only invited collaborators can save. There is no public or anonymous editing.
 - **No Cloudflare Access:** its $0 plan requires a card and permission to charge for usage above the free limits, which breaks this project's domain-only budget. `/admin` and `/edit` load publicly, but they show no way to save without a Tina login.
-- **Search engines:** `/admin` and `/edit` send `noindex` headers, are disallowed in `robots.txt`, and are not linked from the site.
+- **Search engines:** `/admin` and `/edit` send `noindex` headers and are not linked from the site. They are not disallowed in `robots.txt`, because a search engine must be able to open a page to see that it says `noindex`.
 - **2FA:** required on GitHub, Cloudflare and the email inboxes used for logins. Every Tina account needs a strong, unique password.
 
 **Invite an editor:** TinaCloud project > **Collaborators** > invite their email as **Editor**. The free plan allows 2 users. Never share your own login: it is tied to your GitHub account, which controls everything.
