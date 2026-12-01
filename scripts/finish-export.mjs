@@ -17,7 +17,7 @@ const strip = (html) =>
     .replace(/<div hidden(?:="")?>\s*<\/div>/g, "");
 
 let size = 0;
-for (const page of ["index.html", "404.html", "404/index.html", "_not-found/index.html"]) {
+for (const page of ["index.html", "404.html"]) {
   const file = path.join(OUT, page);
   if (!existsSync(file)) continue;
   const html = strip(readFileSync(file, "utf8"));
@@ -28,6 +28,9 @@ for (const page of ["index.html", "404.html", "404/index.html", "_not-found/inde
   writeFileSync(file, html);
   if (page === "index.html") size = html.length;
 }
+
+// Cloudflare serves 404.html for unknown addresses. Next's other copies would answer as real pages.
+for (const copy of ["404", "_not-found"]) rmSync(path.join(OUT, copy), { recursive: true, force: true });
 
 // Route data for the stripped page is not needed.
 for (const name of readdirSync(OUT)) {
