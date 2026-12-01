@@ -26,11 +26,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch --quiet origin production
+          git fetch --quiet origin refs/heads/production
           git merge --no-edit FETCH_HEAD
           git push origin HEAD:edits
           # A save made while this ran still needs checking and publishing.
-          if [ "$(git rev-list --count FETCH_HEAD..HEAD)" -gt 0 ]; then
+          if [ "$(git rev-list --count FETCH_HEAD..HEAD --)" -gt 0 ]; then
             gh workflow run review.yml --ref edits
           fi
 

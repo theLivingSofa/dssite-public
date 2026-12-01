@@ -1,5 +1,5 @@
 import { fieldError } from "../lib/content-rules.mjs";
-import { applyManualEdits, applySuggestions, cleanSuggestions, collectChanges, replaceOnce } from "../lib/proofread-rules.mjs";
+import { applyManualEdits, applySuggestions, applyFixes, cleanSuggestions, collectChanges, locate } from "../lib/proofread-rules.mjs";
 
 type Suggestion = { id: number; original: string; replacement: string; reason: string };
 
@@ -22,7 +22,7 @@ type Item = { id: number; key: string; path: (string | number)[]; text: string }
 type Decision = { chosen: Suggestion[]; edits?: Record<number, string> };
 
 const withFixes = (item: Item, fixes: Suggestion[]) =>
-  fixes.filter(({ id }) => id === item.id).reduce((text, fix) => replaceOnce(text, fix.original, fix.replacement), item.text);
+  applyFixes(item.text, fixes.filter(({ id }) => id === item.id));
 
 // Resolves with the fixes the editor kept ticked, or with text they corrected by hand.
 function askEditor(items: Item[], suggestions: Suggestion[]) {
@@ -46,10 +46,16 @@ function askEditor(items: Item[], suggestions: Suggestion[]) {
       tick.type = "checkbox";
       tick.checked = true;
       const text = element("span", "min-width:0;overflow-wrap:anywhere");
+      // The words around it, so the editor sees what the sentence becomes.
+      const full = items.find(({ id }) => id === suggestion.id)?.text ?? "";
+      const at = locate(full, suggestion.original);
+      const end = at + suggestion.original.length;
       text.append(
+        document.createTextNode(`${at > 60 ? "…" : ""}${full.slice(Math.max(0, at - 60), at)}`),
         element("s", "color:#9e3b2a", suggestion.original),
-        document.createTextNode(" → "),
+        document.createTextNode(" "),
         element("strong", "font-weight:600", suggestion.replacement),
+        document.createTextNode(`${full.slice(end, end + 60)}${full.length > end + 60 ? "…" : ""}`),
         element("span", "display:block;font-size:13px;color:#4a443b", suggestion.reason),
       );
       row.append(tick, text);

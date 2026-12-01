@@ -14,7 +14,7 @@ permissions: {}
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -49,16 +49,24 @@ jobs:
           else
             node trusted/scripts/validate-content.mjs candidate
           fi
+      - name: Run the security tests
+        if: ${{ startsWith(github.head_ref || github.ref_name, 'code/') && (github.event.pull_request.head.repo.full_name || github.repository) == github.repository }}
+        working-directory: candidate
+        run: node --test "tests/*.test.mjs"
       - name: Edits may only change content and photos
         if: ${{ (github.head_ref || github.ref_name) == 'edits' }}
         working-directory: candidate
         run: |
-          git fetch --quiet "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" production
-          # Rename detection off: a moved file must show both its old and new path, so a
-          # protected file cannot be removed by "renaming" it into the photos folder.
-          outside=$(git -c diff.renames=false diff --no-renames --name-only FETCH_HEAD...HEAD | grep -Ev '^(content/site/[^/]+\.json|public/assets/img/.+)$' || true)
+          git fetch --quiet "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/production
+          # Compares production with the exact result of the merge. Each git command stands on its
+          # own line, so an error stops the step instead of looking like "nothing changed".
+          # Rename detection is off: a moved file must show both its old and its new path.
+          merged=$(git merge-tree --write-tree FETCH_HEAD HEAD)
+          names=$(git -c core.quotePath=false diff-tree -r --no-renames --name-only FETCH_HEAD "$merged" --)
+          modes=$(git diff-tree -r --no-renames --raw FETCH_HEAD "$merged" --)
+          outside=$(printf '%s\n' "$names" | grep -Ev '^(content/site/[^/]+\.json|public/assets/img/.+)?$' || true)
           # Only plain files may be added or changed: no symlinks, submodules or executables.
-          badmode=$(git -c diff.renames=false diff --no-renames --raw -z FETCH_HEAD...HEAD | tr '\0' '\n' | awk '/^:/ { if ($2 !~ /^(000000|100644)$/) bad=1; getline; if (bad) print; bad=0 }')
+          badmode=$(printf '%s\n' "$modes" | awk '/^:/ && $2 !~ /^(000000|100644)$/')
           if [ -n "$outside" ] || [ -n "$badmode" ]; then
             echo "These files cannot be changed from the edits branch:"
             printf '%s\n' "$outside" "$badmode" | grep -v '^$'
