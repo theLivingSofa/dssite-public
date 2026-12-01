@@ -1,6 +1,5 @@
-// The site has one public address. Cloudflare's own address, the address every deployment
-// keeps (such as abc12345.dssite-public.pages.dev, which would leave older versions
-// readable) and www are all sent there.
+// A Bulk Redirect in Cloudflare sends every old address to the live one before this runs: see
+// SECURITY.md. This runs only for /api/ (public/_routes.json), as a second guard for old copies.
 const LIVE_HOST = "profsharma.com";
 const PAGES_HOST = "dssite-public.pages.dev";
 
