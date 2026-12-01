@@ -59,8 +59,10 @@ for (const { name, fields } of collections) {
   const file = path.join(CONTENT, `${name}.json`);
   if (!existsSync(file)) { fail(name, "content file is missing"); continue; }
   try {
-    docs[name] = JSON.parse(readFileSync(file, "utf8"));
-    checkFields(docs[name], fields, name);
+    const doc = JSON.parse(readFileSync(file, "utf8"));
+    if (!doc || typeof doc !== "object" || Array.isArray(doc)) { fail(name, "must be a group of fields"); continue; }
+    docs[name] = doc;
+    checkFields(doc, fields, name);
   } catch (error) {
     fail(name, `is not valid JSON (${error.message})`);
   }
@@ -88,6 +90,7 @@ docs.research?.books?.forEach((book, i) => needsSource(`research.books[${i}]`, b
 for (const key of ["firstName", "lastName"]) {
   if (!docs.hero?.[key]) fail(`hero.${key}`, "cannot be empty");
 }
+if (!docs.settings?.siteUrl) fail("settings.siteUrl", "cannot be empty");
 if ((docs.gallery?.items?.length ?? 0) > 21) fail("gallery.items", "the gallery holds up to 21 photos");
 
 // Font choices are limited to safe names, because they end up in the page's attributes.
@@ -103,7 +106,10 @@ for (const [name, doc] of Object.entries(docs)) checkFontChoices(doc, name);
 for (const [kind, value] of Object.entries(docs.settings?.typography ?? {})) {
   if (value !== "" && value !== null && fontNameError(value)) fail(`settings.typography.${kind}`, "is not a valid font name");
 }
-const customFonts = docs.settings?.customFonts ?? [];
+if (docs.settings?.customFonts === null) fail("settings.customFonts", "must be a list");
+const fontList = docs.settings?.customFonts;
+// Anything that is not a list of groups has already failed above.
+const customFonts = Array.isArray(fontList) ? fontList.filter((font) => font && typeof font === "object") : [];
 if (customFonts.length > MAX_CUSTOM_FONTS) fail("settings.customFonts", `has more than ${MAX_CUSTOM_FONTS} fonts`);
 const fontNames = new Set([...FONT_CHOICES, FONT_DEFAULT]);
 customFonts.forEach(({ name, file }, i) => {
@@ -128,6 +134,10 @@ const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
     const full = path.join(dir, name);
     const info = lstatSync(full);
+    if (name.startsWith(".") && (name !== ".DS_Store" || info.isDirectory())) {
+      fail(path.relative(ROOT, full), "names cannot start with a dot");
+      return [];
+    }
     if (info.isDirectory()) return walk(full);
     if (!info.isFile()) {
       fail(path.relative(ROOT, full), "links and special files are not allowed");

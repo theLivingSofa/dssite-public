@@ -48,7 +48,7 @@ Drafts stay in the editor's browser and are not sent anywhere until Publish. The
 - `edits` is where TinaCMS saves. It is the GitHub default branch because Tina writes uploaded photos to the default branch and cannot commit them to a protected one.
 - `production` is what Cloudflare deploys. It only accepts pull requests that pass the content check. Direct pushes, force pushes and deletion are blocked, and the rules apply to admins.
 - A save that passes is merged automatically. A save that fails stays off the live site and the owner is emailed.
-- Every deployment also has its own address, such as `abc12345.dssite-public.pages.dev`. `functions/_middleware.js` sends those addresses, `dssite-public.pages.dev` and `www` to `profsharma.com`, so older versions cannot be read there. Deployments made before this rule still answer until they are deleted under **Deployments** in Cloudflare.
+- Every deployment also has its own address, such as `abc12345.dssite-public.pages.dev`. `functions/_middleware.js` sends those addresses, `dssite-public.pages.dev` and `www` to `profsharma.com`, so older versions cannot be read there. Each deployment keeps the rule it was built with: those built before the fix for a final dot (`abc12345.dssite-public.pages.dev.`) can still be read that way until they are deleted under **Deployments** in Cloudflare.
 - Cloudflare preview builds are off, because making them private needs Cloudflare Access. A save that fails the checks gets no public link on the site's hosting, though it remains visible in this public GitHub repo.
 
 **To turn human approval back on:** in GitHub, open **Settings > Branches**, edit the `production` rule, and require 1 approval. Then remove the "Publish a save" step from `.github/workflows/review.yml`.
@@ -57,7 +57,7 @@ Drafts stay in the editor's browser and are not sent anywhere until Publish. The
 
 - On Save, only the changed text is sent to `/api/proofread`, a Cloudflare Function that checks the login against this project's TinaCloud content API, so a login to any other Tina project is refused.
 - It uses Gemini (`gemini-flash-lite-latest`) on Google's free tier, then Cloudflare Workers AI's free allowance if Gemini fails. If both fail, the save continues unchecked.
-- Suggestions that would change a name, number, negation or meaning are dropped. Nothing is changed unless the editor accepts it.
+- Only whole words that appear once can be changed. Suggestions that would change a name in a sentence, a number, a negation or an obvious opposite are dropped, but the filter is not perfect. The editor sees each fix inside its sentence, and nothing is changed unless they accept it.
 - **To keep it free:** create the Gemini key in a project with no billing account, and stay on the Workers Free plan. At a free limit, requests stop instead of being charged.
 
 ### 3. Secrets

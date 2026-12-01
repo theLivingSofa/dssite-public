@@ -4,7 +4,7 @@ import {
   SYSTEM_PROMPT,
   cleanSuggestions,
   parseModelReply,
-  replaceOnce,
+  applyFixes,
   userPrompt,
   validItems,
 } from "../../lib/proofread-rules.mjs";
@@ -40,12 +40,18 @@ async function isSignedIn(request, env) {
       redirect: "manual",
       signal: AbortSignal.timeout(LOGIN_TIMEOUT_MS),
     });
-    if (!response.ok) console.warn(`proofread: login refused by TinaCloud (${response.status})`);
-    return response.ok;
+    // A refusal can also arrive as a normal reply that carries errors instead of data.
+    const reply = response.ok ? await response.json() : undefined;
+    const accepted = Boolean(reply?.data) && !reply.errors?.length;
+    if (!accepted) console.warn(`proofread: login refused by TinaCloud (${response.status})`);
+    return accepted;
   } catch {
     return false;
   }
 }
+
+// Only messages written here are logged. A provider's own message could name the key or quote the text.
+const problem = (message, status) => Object.assign(new Error(message), { status, known: true });
 
 const BUSY = new Set([429, 500, 503]);
 const RETRY_PAUSE_MS = 700;
@@ -65,7 +71,7 @@ async function askGemini(items, env, timeoutMs) {
 }
 
 async function askGeminiOnce(items, env, timeoutMs) {
-  if (!env.GEMINI_API_KEY) throw new Error("no Gemini key");
+  if (!env.GEMINI_API_KEY) throw problem("no Gemini key");
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
@@ -77,17 +83,15 @@ async function askGeminiOnce(items, env, timeoutMs) {
     }),
   });
   if (!response.ok) {
-    // Google's error code and message, never the key or the edited text.
-    const reply = await response.json().catch(() => ({}));
-    const reason = [reply?.error?.status, reply?.error?.message].filter(Boolean).join(": ").slice(0, 200);
-    throw Object.assign(new Error(`Gemini returned ${response.status}${reason ? ` (${reason})` : ""}`), { status: response.status });
+    const code = (await response.json().catch(() => ({})))?.error?.status;
+    throw problem(`Gemini returned ${response.status}${/^[A-Z_]{1,40}$/.test(code) ? ` (${code})` : ""}`, response.status);
   }
   const data = await response.json();
   return (data.candidates?.[0]?.content?.parts ?? []).map((part) => part.text ?? "").join("");
 }
 
 async function askCloudflare(items, env, timeoutMs) {
-  if (!env.AI) throw new Error("no Workers AI binding");
+  if (!env.AI) throw problem("no Workers AI binding");
   const answer = await Promise.race([
     env.AI.run(CLOUDFLARE_MODEL, {
       temperature: 0,
@@ -97,7 +101,7 @@ async function askCloudflare(items, env, timeoutMs) {
         { role: "user", content: userPrompt(items) },
       ],
     }),
-    new Promise((_, reject) => setTimeout(() => reject(new Error("Workers AI timed out")), timeoutMs)),
+    new Promise((_, reject) => setTimeout(() => reject(problem("Workers AI timed out")), timeoutMs)),
   ]);
   const reply = answer?.response ?? answer?.choices?.[0]?.message?.content;
   return typeof reply === "string" ? reply : JSON.stringify(reply);
@@ -110,7 +114,7 @@ async function findMistakes(ask, items, env, deadline) {
   if (!first.length || timeLeft() < MIN_RECHECK_MS) return first;
   const corrected = items.map((item) => ({
     ...item,
-    text: first.filter(({ id }) => id === item.id).reduce((text, fix) => replaceOnce(text, fix.original, fix.replacement), item.text),
+    text: applyFixes(item.text, first.filter(({ id }) => id === item.id)),
   }));
   try {
     const second = parseModelReply(await ask(corrected, env, timeLeft()));
@@ -146,7 +150,7 @@ export async function onRequestPost({ request, env }) {
       return json({ checked: true, suggestions });
     } catch (error) {
       // Shown in Cloudflare's logs, so a failing model can be found. Try the next free model.
-      console.warn(`proofread: ${name} failed: ${error?.name === "TimeoutError" ? "timed out" : error?.message}`);
+      console.warn(`proofread: ${name} failed: ${error?.known ? error.message : error?.name === "TimeoutError" ? "timed out" : error?.name}`);
     }
   }
   // Proofreading is a helper, so a failure never blocks the editor.

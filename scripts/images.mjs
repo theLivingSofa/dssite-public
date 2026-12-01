@@ -95,7 +95,7 @@ async function generatedSet(value) {
   return { width: widths.at(-1), height, sizes };
 }
 
-const values = [read("hero").portrait, ...read("gallery").items.map((item) => item.image)].filter(Boolean);
+const values = [read("hero").portrait, ...(read("gallery").items ?? []).map((item) => item.image)].filter(Boolean);
 const manifest = {};
 for (const raw of values) {
   const value = localPath(raw);
