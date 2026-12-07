@@ -28,12 +28,22 @@
     {
       "when": "2012",
       "title": "National Security Research",
-      "text": "His government-sponsored study of the BSF and CRPF reaches the Home Ministry."
+      "text": "His government-sponsored study of the BSF and CRPF reaches the Home Ministry.",
+      "sources": [
+        {
+          "url": "https://www.business-standard.com/article/pti-stories/bsf-crpf-frustrated-suffer-sleep-shortage-study-112082800335_1.html"
+        }
+      ]
     },
     {
       "when": "2016",
       "title": "Swinging The Mandate",
-      "text": "Penguin publishes his book on building a winning campaign."
+      "text": "Penguin publishes his book on building a winning campaign.",
+      "sources": [
+        {
+          "url": "https://www.penguin.co.in/book/swinging-the-mandate/"
+        }
+      ]
     },
     {
       "when": "2017",
@@ -54,17 +64,35 @@
     {
       "when": "2018",
       "title": "A Permanent Campus for IIM Rohtak",
-      "text": "Under his leadership, the IIM Rohtak gets a permanent campus. IIM Rohtak launches the first ever Sports Management Programme of any IIM the same year."
+      "text": "Under his leadership, the IIM Rohtak gets a permanent campus. IIM Rohtak launches the first ever Sports Management Programme of any IIM the same year.",
+      "sources": [
+        {
+          "url": "https://thepeoplemanagement.com/building-top-iim-brand-professor-dheeraj-sharma-director-iim-rohtak/"
+        },
+        {
+          "url": "https://insideiim.com/first-iim-offer-executive-post-graduate-diploma-sports-management-iim-rohtak"
+        }
+      ]
     },
     {
       "when": "2021",
       "title": "Leading the Way Again",
-      "text": "Makes IIM Rohtak the first IIM to offer an Integrated Law Degree, opening a new avenue altogether for IIMs"
+      "text": "Makes IIM Rohtak the first IIM to offer an Integrated Law Degree, opening a new avenue altogether for IIMs",
+      "sources": [
+        {
+          "url": "https://www.tribuneindia.com/news/jobscareers/iim-rohtak-introduces-5-year-integrated-programme-in-law-226084"
+        }
+      ]
     },
     {
       "when": "2022",
       "title": "IIM Rohtak Gets Accredited by AMBA",
-      "text": "Leads IIM Rohtak into the top 2% of business schools worldwide, the first of the newer IIMs to earn it"
+      "text": "Leads IIM Rohtak into the top 2% of business schools worldwide, the first of the newer IIMs to earn it",
+      "sources": [
+        {
+          "url": "https://www.associationofmbas.com/press-releases/iim-rohtak-receives-amba-accreditation-confirming-itself-in-the-top-2-of-business-schools-globally/"
+        }
+      ]
     },
     {
       "when": "2023",
@@ -80,13 +108,21 @@
         {
           "label": "IBTimes India",
           "url": "https://www.ibtimes.co.in/iim-rohtak-director-prof-dheeraj-sharma-conferred-exemplary-governance-leadership-award-896150"
+        },
+        {
+          "url": "https://www.gktoday.in/iim-rohtak-director-receives-governance-leadership-award/"
         }
       ]
     },
     {
       "when": "Jul 2026",
       "title": "Distinguished Innovative Academic Leader",
-      "text": "Honoured by the Academy for Global Business Advancement in Kuala Lumpur."
+      "text": "Honoured by the Academy for Global Business Advancement in Kuala Lumpur.",
+      "sources": [
+        {
+          "url": "https://haryananews.in/haryana-news/iim-rohtak-director-prof-dheeraj-sharma-honoured-at-global-business-congress-in-kuala-lumpur/"
+        }
+      ]
     }
   ]
 }
