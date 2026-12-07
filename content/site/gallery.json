@@ -3,9 +3,10 @@
   "heading": "Gallery",
   "items": [
     {
-      "image": "/assets/img/gallery/g20-manohar-lal.jpg",
+      "image": "/assets/img/WhatsApp-Image-2026-12-07-at-4.24.57-PM.jpeg",
+      "focus": "50 0",
       "alt": "Prof. Dheeraj Sharma presents a framed memento to Shri Manohar Lal on a stage lit in purple, in front of a G20 India 2023 backdrop.",
-      "caption": "With Shri Manohar Lal at the institute's G20 conference, Preponderance of Indian Wisdom in a VUCA World, 2023.",
+      "caption": "Prof. Sharma signing MOU between Central Reserve Police Force and IIM Rohtak",
       "credit": ""
     },
     {
@@ -56,17 +57,17 @@
       "credit": ""
     },
     {
-      "image": "/assets/img/gallery/agba-thailand.jpg",
-      "focus": "41 30",
+      "image": "/assets/img/WhatsApp-Image-2026-12-07-at-4.40.19-PM.jpeg",
+      "focus": "57 58 160",
       "alt": "Prof. Dheeraj Sharma stands between two colleagues holding a certificate, in front of an Award Ceremony backdrop.",
-      "caption": "At the AGBA award ceremony in Thailand.",
+      "caption": "Prof. Sharma addresses the gathering at the annual TEDx Rohtak",
       "credit": ""
     },
     {
       "image": "/assets/img/gallery/official-meeting.jpg",
       "focus": "0 43 110",
       "alt": "Prof. Dheeraj Sharma in conversation with a senior dignitary, both seated in white armchairs in front of Indian flags.",
-      "caption": "In conversation with Former Vice President Jagdeep Dhankar",
+      "caption": "In conversation with Former Vice President Jagdeep Dhankhar",
       "credit": ""
     },
     {
@@ -90,10 +91,10 @@
       "credit": ""
     },
     {
-      "image": "/assets/img/gallery/welcome.jpg",
-      "focus": "31 30",
+      "image": "/assets/img/WhatsApp-Image-2026-12-07-at-4.20.38-PM.jpeg",
+      "focus": "50 71 145",
       "alt": "Prof. Dheeraj Sharma smiles as he welcomes a guest with a large bouquet of flowers in his office.",
-      "caption": "Welcoming a guest at IIM Rohtak.",
+      "caption": "With Lt. Gen. (R.) A.K. Singh, Former Lt. Gov. Puducherry and Former Lt. Gov. Andaman and Nicobar Islands",
       "credit": ""
     }
   ]
