@@ -3,7 +3,7 @@
   "heading": "Timeline",
   "entries": [
     {
-      "when": "Earlier",
+      "when": "2006",
       "title": "Doctorate, Louisiana Tech University",
       "text": "Major in marketing; double minor in psychology and quantitative analysis. American Marketing Association Doctoral Consortium Fellow and National Conference of Sales Management Doctoral Fellow.",
       "sources": [
@@ -26,10 +26,20 @@
       ]
     },
     {
+      "when": "2012",
+      "title": "National Security Research",
+      "text": "His government-sponsored study of the BSF and CRPF reaches the Home Ministry."
+    },
+    {
+      "when": "2016",
+      "title": "Swinging The Mandate",
+      "text": "Penguin publishes his book on building a winning campaign."
+    },
+    {
       "when": "2017",
       "datetime": "2017-02-10",
       "title": "Appointed Director of IIM Rohtak",
-      "text": "The Appointments Committee of the Cabinet, headed by the Prime Minister, appoints Prof. Sharma as the Director of IIM Rohtak where he continues to have an illustrious tenure",
+      "text": "The Appointments Committee of the Cabinet, headed by the Prime Minister, appoints Prof. Sharma as the Director of IIM Rohtak where he continues to have an illustrious tenure.",
       "sources": [
         {
           "label": "IIM Rohtak",
@@ -42,7 +52,27 @@
       ]
     },
     {
-      "when": "15 Jan 2026",
+      "when": "2018",
+      "title": "A Permanent Campus for IIM Rohtak",
+      "text": "Under his leadership, the IIM Rohtak gets a permanent campus. IIM Rohtak launches the first ever Sports Management Programme of any IIM the same year."
+    },
+    {
+      "when": "2021",
+      "title": "Leading the Way Again",
+      "text": "Makes IIM Rohtak the first IIM to offer an Integrated Law Degree, opening a new avenue altogether for IIMs"
+    },
+    {
+      "when": "2022",
+      "title": "IIM Rohtak Gets Accredited by AMBA",
+      "text": "Leads IIM Rohtak into the top 2% of business schools worldwide, the first of the newer IIMs to earn it"
+    },
+    {
+      "when": "2023",
+      "title": "Mann Ki Baat Study",
+      "text": "Presents Prasar Bharati's national study of the Prime Minister's broadcast."
+    },
+    {
+      "when": "Jan 2026",
       "datetime": "2026-01-15",
       "title": "Exemplary Governance Leadership Award",
       "text": "Conferred at the 46th World Management Congress at the India International Centre, New Delhi, where he is one of seven recipients.",
@@ -52,6 +82,11 @@
           "url": "https://www.ibtimes.co.in/iim-rohtak-director-prof-dheeraj-sharma-conferred-exemplary-governance-leadership-award-896150"
         }
       ]
+    },
+    {
+      "when": "Jul 2026",
+      "title": "Distinguished Innovative Academic Leader",
+      "text": "Honoured by the Academy for Global Business Advancement in Kuala Lumpur."
     }
   ]
 }
