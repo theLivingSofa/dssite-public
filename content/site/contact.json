@@ -3,7 +3,7 @@
   "heading": "Contact",
   "columns": [
     {
-      "heading": "Director's office",
+      "heading": "Director's office, IIM Rohtak",
       "rows": [
         {
           "label": "Phone",
@@ -24,21 +24,21 @@
       "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
     },
     {
-      "heading": "Institute",
+      "heading": "",
       "rows": [
         {
-          "label": "Phone",
-          "value": "+91-1262-228500",
+          "label": "",
+          "value": "",
           "href": "tel:+911262228500"
         },
         {
-          "label": "Email",
-          "value": "admin@iimrohtak.ac.in",
+          "label": "",
+          "value": "",
           "href": "mailto:admin@iimrohtak.ac.in"
         },
         {
-          "label": "Address",
-          "value": "Management City, NH-10 Southern Bypass, Sunaria, Rohtak 124010, Haryana"
+          "label": "",
+          "value": ""
         }
       ],
       "sourceLabel": "iimrohtak.ac.in/contact.php",
