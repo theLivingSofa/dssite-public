@@ -2,6 +2,7 @@ import type { Collection, TinaField } from "tinacms";
 import { IMAGE_EXTENSIONS, fieldError } from "../lib/content-rules.mjs";
 import { FONT_FIELDS, FONT_KINDS } from "../lib/fonts.mjs";
 import { CustomFontsField, TypographyField, fontField } from "./font-field";
+import { makeDateField } from "./date-field";
 import { FocusPointField } from "./focus-field";
 import { proofreadBeforeSave } from "./proofread";
 
@@ -236,8 +237,8 @@ export const collections: Collection[] = [
     text("linkUrl", "Link address"),
     longText("notice", "Footer notice", "The short statement in the dark footer. Leave it empty to remove it."),
     text("updatedLabel", "Words before the date"),
-    text("updatedText", "Date as shown"),
-    text("updatedDate", "Date in YYYY-MM-DD"),
+    text("updatedText", "Date as shown", "Fills in by itself from the date below. Type here to show something else."),
+    { ...text("updatedDate", "Date in YYYY-MM-DD", "Change this date and the date as shown above follows."), ui: { validate: validate("updatedDate"), component: makeDateField("updatedText") } } as unknown as TinaField,
     text("sourcesHeading", "Sources heading"),
     links(),
   ]),
