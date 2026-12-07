@@ -16,7 +16,7 @@
     },
     {
       "image": "/assets/img/gallery/g20-walk.jpg",
-      "focus": "75 20",
+      "focus": "100 18 110",
       "alt": "Prof. Dheeraj Sharma walks along a red carpet beside Shri Manohar Lal, followed by officials.",
       "caption": "Walking with Shri Manohar Lal at the G20 conference, 2023.",
       "credit": ""
@@ -25,18 +25,19 @@
       "image": "/assets/img/gallery/governor-dattatreya.jpg",
       "focus": "5 55",
       "alt": "Prof. Dheeraj Sharma presents a memento to Shri Bandaru Dattatreya, Governor of Haryana, on stage at IIM Rohtak.",
-      "caption": "Presenting a memento to Shri Bandaru Dattatreya, Governor of Haryana.",
+      "caption": "Prof. Sharma presenting memento to Shri Bandaru Dattatreya, Former Governor of Haryana, at IIM Rohtak",
       "credit": ""
     },
     {
       "image": "/assets/img/gallery/naval-chief.jpg",
       "focus": "48 27 140",
       "alt": "Prof. Dheeraj Sharma shakes hands with the Chief of the Naval Staff in white naval uniform, in front of the Indian Navy crest and flags.",
-      "caption": "With the Chief of the Naval Staff.",
+      "caption": "With the former CNS, Admiral (R.) D.K. Tripathi",
       "credit": ""
     },
     {
       "image": "/assets/img/gallery/iiac-agreement.jpg",
+      "focus": "50 0",
       "alt": "Prof. Dheeraj Sharma signs a document at a table marked IIAC and IIM Rohtak, beside a representative of the India International Arbitration Centre.",
       "caption": "Signing an agreement with the India International Arbitration Centre, New Delhi, April 2023.",
       "credit": ""
@@ -49,31 +50,35 @@
     },
     {
       "image": "/assets/img/gallery/international-agreement.jpg",
+      "focus": "0 69 115",
       "alt": "Prof. Dheeraj Sharma and a guest in Omani dress hold up signed agreements, with colleagues and guests standing behind them.",
       "caption": "Exchanging signed agreements with an international delegation.",
       "credit": ""
     },
     {
       "image": "/assets/img/gallery/agba-thailand.jpg",
+      "focus": "41 30",
       "alt": "Prof. Dheeraj Sharma stands between two colleagues holding a certificate, in front of an Award Ceremony backdrop.",
       "caption": "At the AGBA award ceremony in Thailand.",
       "credit": ""
     },
     {
       "image": "/assets/img/gallery/official-meeting.jpg",
-      "focus": "50 50",
+      "focus": "0 43 110",
       "alt": "Prof. Dheeraj Sharma in conversation with a senior dignitary, both seated in white armchairs in front of Indian flags.",
-      "caption": "In conversation at an official meeting.",
+      "caption": "In conversation with Former Vice President Jagdeep Dhankar",
       "credit": ""
     },
     {
       "image": "/assets/img/gallery/ipm-2026-induction.jpg",
+      "focus": "45 34 140",
       "alt": "Prof. Dheeraj Sharma presents a certificate to a guest on stage at the induction and orientation programme for the 2026–31 batch.",
-      "caption": "At the induction and orientation programme for the IPM batch of 2026–31.",
+      "caption": "With Lt. Gov. of Jammu and Kashmir, Manoj Sinha at IIM Rohtak",
       "credit": ""
     },
     {
       "image": "/assets/img/gallery/uttarakhand.jpg",
+      "focus": "100 100 125",
       "alt": "Prof. Dheeraj Sharma presents a publication to a dignitary in front of a Devbhoomi Uttarakhand sign.",
       "caption": "Presenting a publication during a visit to Uttarakhand.",
       "credit": ""
@@ -86,6 +91,7 @@
     },
     {
       "image": "/assets/img/gallery/welcome.jpg",
+      "focus": "31 30",
       "alt": "Prof. Dheeraj Sharma smiles as he welcomes a guest with a large bouquet of flowers in his office.",
       "caption": "Welcoming a guest at IIM Rohtak.",
       "credit": ""
