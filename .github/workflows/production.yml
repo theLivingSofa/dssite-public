@@ -27,6 +27,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --quiet origin refs/heads/production
+          # A save still being checked or published must merge first. A commit added here would
+          # need a re-check that GitHub does not count for production, and the save would stall.
+          # Publishing it changes production again, which runs this job once more.
+          if [ "$(git rev-list --count FETCH_HEAD..HEAD --)" -gt 0 ]; then
+            busy=$(gh run list -R "$GITHUB_REPOSITORY" --workflow review.yml --branch edits --commit "$(git rev-parse HEAD)" \
+              --json status,conclusion --jq '[.[] | select(.status != "completed" or .conclusion == "success")] | length')
+            if [ "$busy" -gt 0 ]; then
+              echo "A save on edits is still being checked or published; it brings in production when it merges."
+              exit 0
+            fi
+          fi
           git merge --no-edit FETCH_HEAD
           git push origin HEAD:edits
           # A save made while this ran still needs checking and publishing.
