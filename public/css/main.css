@@ -295,8 +295,8 @@ a:hover { background-size: 100% 2px; color: var(--accent); }
 .js .book.is-open .book__panel, .js .book:has(.book__title button:focus-visible) .book__panel { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
 @media (hover: hover) and (pointer: fine) { .js .book:hover .book__panel { grid-template-rows: 1fr; visibility: visible; opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  /* Closing is quick and fades; opening is gentler. */
-  .js .book__panel { transition: grid-template-rows 0.2s ease-in, opacity 0.15s ease-in, visibility 0s linear 0.2s; }
+  /* Opening is animated. Closing is instant, so nothing lingers when the pointer leaves. */
+  .js .book__panel { transition: none; }
   .js .book.is-open .book__panel, .js .book:has(.book__title button:focus-visible) .book__panel { transition: grid-template-rows 0.4s var(--ease), opacity 0.3s ease-out, visibility 0s; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) { .js .book:hover .book__panel { transition: grid-template-rows 0.4s var(--ease), opacity 0.3s ease-out, visibility 0s; } }
