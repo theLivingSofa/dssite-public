@@ -118,49 +118,64 @@
   "booksHeading": "Selected Books and edited volumes",
   "books": [
     {
-      "title": "Principles of Marketing",
-      "publisher": "Cengage",
-      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
+      "title": "Understanding Indian Youth: The Gen Z Propensities",
+      "image": "/assets/img/books/understanding-indian-youth.webp",
+      "description": "His newest book, based on how India's Gen Z thinks and behaves. It covers their goals, habits and values, and their views on education, careers, technology, relationships and society. It's written for students, teachers, parents, researchers and HR people who want to understand this generation.",
+      "sourceUrl": "https://www.amazon.in/Understanding-Indian-Youth-Propensities-Motivational/dp/9352053907"
     },
     {
-      "title": "Business to Business Marketing",
-      "publisher": "Cengage",
-      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
+      "title": "How to Recruit, Incentivize and Retain Millennials",
+      "image": "/assets/img/books/recruit-incentivize-retain-millennials.webp",
+      "description": "A guide for HR teams and managers. It explains why millennials expect different things at work than earlier generations. It then gives practical steps for hiring them, rewarding them and keeping them from leaving.",
+      "sourceUrl": "https://us2.sagepub.com/en-us/nam/author/dheeraj-sharma-0"
     },
     {
-      "title": "Leadership Lessons from Military",
-      "publisher": "Sage",
-      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
-    },
-    {
-      "title": "Consumer Behaviour: A Managerial Perspective",
-      "publisher": "Cengage",
-      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
-    },
-    {
-      "title": "Cross Cultural Perspective in Global Marketplace",
-      "publisher": "Springer",
-      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
-    },
-    {
-      "title": "Proceedings of Academy of Marketing Science",
-      "publisher": "Springer",
-      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
-    },
-    {
-      "title": "Global Business",
-      "publisher": "Cengage",
+      "title": "Global Business: A South-Asian Perspective",
+      "image": "/assets/img/books/global-business.webp",
+      "description": "Peng's well-known international business textbook, adapted by Sharma for Indian and South Asian students. It covers trade, investment, entering foreign markets, culture and institutions, and managing across borders, with regional cases and examples.",
       "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
     },
     {
       "title": "Swinging the Mandate",
-      "publisher": "Penguin",
+      "image": "/assets/img/books/swinging-the-mandate.webp",
+      "description": "A practical guide to political campaigns in India. It applies marketing and management ideas to elections, from planning the message and reaching voters to running the campaign team. It draws on Indian elections, including the 2014 Lok Sabha and 2015 Delhi elections.",
       "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
     },
     {
-      "title": "Understanding Indian Youth - The Gen Z Propensities",
-      "publisher": "Unistar Books",
-      "sourceUrl": "https://www.amazon.in/Understanding-Indian-Youth-Propensities-Motivational/dp/9352053907"
+      "title": "Consumer Behaviour: A Managerial Perspective",
+      "image": "/assets/img/books/consumer-behaviour.webp",
+      "description": "A textbook on why and how people buy. It covers motivation, perception, attitudes, culture and decision-making. It's written for managers, so each idea is tied to marketing decisions, with Indian examples.",
+      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
+    },
+    {
+      "title": "Leadership Lessons from the Military",
+      "image": "/assets/img/books/leadership-lessons-military.webp",
+      "description": "Compares running a company with running an army. It shows how military ways of motivating people, building teams, setting goals and shaping culture can work in business. It also argues that aligning each person's goals with the company's builds loyal, efficient teams.",
+      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
+    },
+    {
+      "title": "B2B Marketing: A South-Asian Perspective",
+      "image": "/assets/img/books/b2b-marketing.webp",
+      "description": "The Indian edition of a standard textbook on selling to businesses rather than consumers. It covers how companies buy, managing key customer relationships, pricing, sales teams and supply chains, with South Asian cases.",
+      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
+    },
+    {
+      "title": "MKTG: Principles of Marketing, A South-Asian Perspective",
+      "image": "/assets/img/books/principles-of-marketing.webp",
+      "description": "An introductory marketing textbook in a short, visual format. It covers the four Ps (product, price, place and promotion), segmentation, branding and digital marketing, adapted with Indian examples.",
+      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
+    },
+    {
+      "title": "Cultural Perspectives in a Global Marketplace",
+      "image": "/assets/img/books/cultural-perspectives.webp",
+      "description": "A collection of research papers from a 2010 marketing conference. The papers study how culture shapes consumers, brands and advertising in different countries. It's mainly for researchers and doctoral students.",
+      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
+    },
+    {
+      "title": "Proceedings of the 2007 Academy of Marketing Science Conference",
+      "image": "/assets/img/books/proceedings-2007.webp",
+      "description": "The research papers from that year's conference of a major marketing association. It covers a wide range of topics, from consumer behaviour to marketing strategy, and is a reference for academics rather than a book to read through.",
+      "sourceUrl": "https://www.iimrohtak.ac.in/director.php"
     }
   ]
 }

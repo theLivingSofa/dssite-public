@@ -64,10 +64,11 @@ const requiredSource = (name: string, label: string): TinaField => ({
   ui: { validate: validate(name) },
 });
 
-const photo = (name: string, label: string): TinaField => ({
+const photo = (name: string, label: string, description?: string): TinaField => ({
   type: "image",
   name,
   label,
+  description,
   accept: IMAGE_EXTENSIONS as ("jpg" | "jpeg" | "png" | "webp")[],
 });
 
@@ -169,7 +170,12 @@ export const collections: Collection[] = [
       text("coauthors", "Co-authors", "For example: with Annie Liu"),
     ]),
     text("booksHeading", "Books heading"),
-    list("books", "Books and edited volumes", (i) => i?.title, [text("title", "Title"), text("publisher", "Publisher"), requiredSource("sourceUrl", "Source address")]),
+    list("books", "Books and edited volumes", (i) => i?.title, [
+      text("title", "Title"),
+      photo("image", "Cover", "Use a cover under 600 pixels wide, so the page stays fast."),
+      longText("description", "Short description", "Shown beside the cover when the title is opened."),
+      requiredSource("sourceUrl", "Source address"),
+    ]),
   ]),
   section("institute", "06 At IIM Rohtak", [
     ...sectionTitles,

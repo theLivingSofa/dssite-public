@@ -18,6 +18,10 @@ const EDITOR_CSS = `
 .hero__name [data-tina-field] { pointer-events: auto; }
 img[data-tina-field] { outline-offset: -4px !important; }
 img[data-tina-field]:not([srcset]) { filter: url(#dssite-print-tone); }
+.book__cover img { filter: none !important; }
+.book__panel { grid-template-rows: 1fr !important; visibility: visible !important; }
+.book__title button { pointer-events: none; }
+.book__title button i { pointer-events: auto; }
 `;
 
 // A photo uploaded in this session has no prepared sizes yet, so it has no srcset.

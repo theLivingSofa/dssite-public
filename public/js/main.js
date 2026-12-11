@@ -21,6 +21,29 @@
     });
   }
 
+  // Books: on touch screens a tap opens or closes a description. With a mouse, hover does it in CSS.
+  var books = document.querySelector('.books');
+  if (books) {
+    var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+    books.addEventListener('click', function (event) {
+      var button = event.target.closest('.book__title button');
+      if (!button || mouse.matches) return;
+      var open = button.closest('.book').classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    // Keyboard users: focusing a title opens it, so say so to screen readers too.
+    books.addEventListener('focusin', function (event) { if (mouse.matches && event.target.matches('.book__title button')) event.target.setAttribute('aria-expanded', 'true'); });
+    books.addEventListener('focusout', function (event) { if (event.target.matches('.book__title button')) event.target.setAttribute('aria-expanded', 'false'); });
+    // Covers sit in closed panels, which the browser would not load until opened. Load them as the list nears.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, observer) {
+        if (!entries[0].isIntersecting) return;
+        books.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; });
+        observer.disconnect();
+      }, { rootMargin: '700px 0px' }).observe(books);
+    }
+  }
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var hasTimelines = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
