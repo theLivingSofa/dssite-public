@@ -113,7 +113,7 @@ export default function Site({ data, field }: { data: SiteQuery; field: FieldFn 
   const areas = kept(research.areas, "name", "description");
   const notes = kept(research.notes, "heading", "text");
   const papers = kept(research.papers, "year", "title", "journal", "coauthors");
-  const books = kept(research.books, "title", "publisher");
+  const books = kept(research.books, "title", "image", "description");
   const ledgers = (institute.ledgers ?? [])
     .map((ledger) => ({ ledger, rows: kept(ledger?.rows, "label", "text") }))
     .filter(({ ledger, rows }) => filled(ledger?.heading) || rows.length > 0);
@@ -314,20 +314,34 @@ export default function Site({ data, field }: { data: SiteQuery; field: FieldFn 
 
               {filled(research.booksHeading) && <h3 className="h3 h3--rule reveal" {...f(research, "booksHeading")}>{research.booksHeading}</h3>}
               {books.length > 0 && (
-                <p className="reveal">
-                  {books.map((book, i) => (
-                    <Fragment key={i}>
-                      {i > 0 && "; "}
-                      {filled(book.title) && <i {...f(book, "title")}>{book.title}</i>}
-                      {filled(book.publisher) && (
-                        <>
-                          {filled(book.title) ? " (" : "("}
-                          <Bare field={field} object={book} property="publisher">{book.publisher}</Bare>)
-                        </>
-                      )}
-                    </Fragment>
-                  ))}.
-                </p>
+                <ul className="books reveal">
+                  {books.map((book, i) => {
+                    const size = (book as { coverSize?: { width: number; height: number } }).coverSize;
+                    const hasPanel = filled(book.image, book.description);
+                    return (
+                      <li className="book" key={i}>
+                        <h4 className="book__title">
+                          <button type="button" aria-expanded="false" aria-controls={hasPanel ? `book-${i}` : undefined} disabled={!hasPanel}>
+                            <i {...f(book, "title")}>{book.title}</i>
+                          </button>
+                        </h4>
+                        {hasPanel && (
+                          <div className="book__panel" id={`book-${i}`}>
+                            <div className="book__inner">
+                              {filled(book.image) && (
+                                <div className="book__cover">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img src={book.image ?? undefined} alt={`Cover of ${book.title ?? "the book"}`} loading="lazy" decoding="async" width={size?.width} height={size?.height} {...f(book, "image")} />
+                                </div>
+                              )}
+                              {filled(book.description) && <p className="book__info" {...f(book, "description")}>{book.description}</p>}
+                            </div>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
               )}
             </div>
           </section>
