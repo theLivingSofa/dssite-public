@@ -11,7 +11,7 @@ const ATTEMPTS = Number(process.env.CHECK_ATTEMPTS ?? 3);
 const RETRY_MS = 120_000;
 const MAX_UNEXPECTED_CHARS = 160;
 // Fixed words on the page that are not stored as content.
-const PAGE_TEXT = ["Skip to content"];
+const PAGE_TEXT = ["Skip to content", "Co-authors", "Co-author", "Author"];
 const SKIP_KEYS = new Set([...URL_KEYS, ...IMAGE_KEYS, "href", "anchor", "railLabel", "focus", "datetime", "updatedDate", "alt", "portraitAlt", "shareImageAlt",
   "description", "shareDescription", "title", "siteName", "shareTitle", "person"]);
 const KEEP_IN = new Set(["timeline", "research"]);

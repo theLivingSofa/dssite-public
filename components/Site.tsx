@@ -317,7 +317,8 @@ export default function Site({ data, field }: { data: SiteQuery; field: FieldFn 
                 <ul className="books reveal">
                   {books.map((book, i) => {
                     const size = (book as { coverSize?: { width: number; height: number } }).coverSize;
-                    const hasPanel = filled(book.image, book.description);
+                    const coAuthors = (book.coAuthors ?? []).filter((name): name is string => filled(name));
+                    const hasPanel = filled(book.image, book.description) || coAuthors.length > 0;
                     return (
                       <li className="book" key={i}>
                         <h4 className="book__title">
@@ -334,7 +335,15 @@ export default function Site({ data, field }: { data: SiteQuery; field: FieldFn 
                                   <img src={book.image ?? undefined} alt={`Cover of ${book.title ?? "the book"}`} loading="lazy" decoding="async" width={size?.width} height={size?.height} {...f(book, "image")} />
                                 </div>
                               )}
-                              {filled(book.description) && <p className="book__info" {...f(book, "description")}>{book.description}</p>}
+                              <div className="book__info">
+                                {filled(book.description) && <p {...f(book, "description")}>{book.description}</p>}
+                                <p className="book__credit"><span>Author</span> {hero.firstName} {hero.lastName}</p>
+                                {coAuthors.length > 0 && (
+                                  <p className="book__credit" {...f(book, "coAuthors")}>
+                                    <span>{coAuthors.length > 1 ? "Co-authors" : "Co-author"}</span> {coAuthors.join(", ")}
+                                  </p>
+                                )}
+                              </div>
                             </div>
                           </div>
                         )}
