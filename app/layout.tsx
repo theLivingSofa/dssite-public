@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { assetUrl } from "../lib/asset-url";
 import { loadSite } from "../lib/content";
 import { fontAttributes } from "../lib/fonts.mjs";
 import { responsive } from "../lib/images";
@@ -27,8 +28,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             fetchPriority="high"
           />
         )}
-        <link rel="stylesheet" href="/css/main.css" />
-        {(s.customFonts?.length ?? 0) > 0 && <link rel="stylesheet" href="/css/custom-fonts.css" />}
+        <link rel="stylesheet" href={assetUrl("/css/main.css")} />
+        {(s.customFonts?.length ?? 0) > 0 && <link rel="stylesheet" href={assetUrl("/css/custom-fonts.css")} />}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>{children}</body>

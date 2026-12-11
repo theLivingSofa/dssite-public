@@ -102,7 +102,7 @@ async function check() {
   if (text.length > MAX_UNEXPECTED_CHARS) problems.push(`${text.length} characters of unexpected text: "${text.slice(0, 80)}"`);
 
   const scripts = [...html.matchAll(/<script\b([^>]*)>/gi)].map((m) => m[1].trim());
-  const allowed = (attrs) => attrs === "" || /^type="application\/ld\+json"$/.test(attrs) || /^src="\/js\/main\.js"( defer(="")?)?$/.test(attrs);
+  const allowed = (attrs) => attrs === "" || /^type="application\/ld\+json"$/.test(attrs) || /^src="\/js\/main\.js(\?v=[0-9a-f]{8})?"( defer(="")?)?$/.test(attrs);
   if (scripts.some((attrs) => !allowed(attrs)) || scripts.length !== 3) problems.push(`unexpected scripts: ${JSON.stringify(scripts)}`);
   if (/<(iframe|object|embed|form)\b/i.test(html)) problems.push("the page contains an iframe, embed or form");
 
