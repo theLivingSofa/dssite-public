@@ -174,6 +174,7 @@ export const collections: Collection[] = [
       text("title", "Title"),
       photo("image", "Cover", "Use a cover under 600 pixels wide, so the page stays fast."),
       longText("description", "Short description", "Shown beside the cover when the title is opened."),
+      { type: "string", name: "coAuthors", label: "Co-authors", list: true, description: "One name each. Dheeraj Sharma is always shown as the author." } as TinaField,
       requiredSource("sourceUrl", "Source address"),
     ]),
   ]),
